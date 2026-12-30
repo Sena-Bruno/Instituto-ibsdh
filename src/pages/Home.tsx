@@ -35,6 +35,7 @@ import Seo from '../components/Seo';
 import VideoPlayer from '../components/Video';
 import { courses, economiaDe, eixosComCurso, listaCursos } from '../config/courses';
 import { depoimentos } from '../config/depoimentos';
+import { comboEbooks, ebooks } from '../config/ebooks';
 import { materiais } from '../config/materiais';
 import { midia } from '../config/midia';
 import { meiosPagamento } from '../config/pagamento';
@@ -73,8 +74,8 @@ import { cn } from '../lib/utils';
  *     coisa. Quando houver logo de parceiro real, entra aqui.
  *   · O selo "+50 Empresas Transformadas" vinha com quatro avatares
  *     inventados. O número ficou, os rostos falsos saíram.
- *   · Os três botões dos Ebooks não tinham destino. Enquanto não houver
- *     link de checkout, o pedido chega pela coordenação no WhatsApp.
+ *   · Os três botões dos Ebooks não tinham destino. Hoje cada ebook tem
+ *     página própria e checkout na Hotmart, vindos de `config/ebooks.ts`.
  */
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
@@ -883,21 +884,6 @@ function Depoimentos() {
 
 /* ── Ebooks ───────────────────────────────────────────────────────────────── */
 
-const ebooks = [
-  {
-    titulo: 'O Despertar da Mente',
-    subtitulo: 'Introdução à reprogramação mental',
-    preco: 'R$ 27',
-    img: '/mockuppnl.webp',
-  },
-  {
-    titulo: 'Hipnose no Dia a Dia',
-    subtitulo: 'Técnicas que você pode usar hoje',
-    preco: 'R$ 27',
-    img: '/mockuphip.webp',
-  },
-];
-
 function Ebooks() {
   return (
     <Secao id="ebooks" cor="purple">
@@ -929,14 +915,22 @@ function Ebooks() {
                 <p className="mb-5 font-display text-[26px] font-extrabold text-brand-purple">
                   {ebook.preco}
                 </p>
-                <a
-                  href={whatsappLink(`Olá! Gostaria de comprar o ebook "${ebook.titulo}".`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-purple/30 bg-brand-purple/10 py-3.5 text-[14px] font-bold text-brand-purple transition-colors hover:bg-brand-purple hover:text-brand-dark"
-                >
-                  <Download size={16} aria-hidden="true" /> Quero este
-                </a>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={ebook.checkout}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-purple/30 bg-brand-purple/10 py-3.5 text-[14px] font-bold text-brand-purple transition-colors hover:bg-brand-purple hover:text-brand-dark"
+                  >
+                    <Download size={16} aria-hidden="true" /> Quero este
+                  </a>
+                  <Link
+                    to={`${routes.ebooks}/${ebook.slug}`}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full py-2 text-[14px] font-bold text-brand-cream transition-colors hover:text-brand-purple"
+                  >
+                    Ver detalhes <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           </Revela>
@@ -945,12 +939,13 @@ function Ebooks() {
 
       <div className="mx-auto mt-8 max-w-4xl text-center">
         <a
-          href={whatsappLink(whatsappMessages.ebooks)}
+          href={comboEbooks.checkout}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block rounded-full border border-brand-purple/30 bg-brand-purple/10 px-8 py-4 font-bold text-brand-cream transition-colors hover:bg-brand-purple/20"
         >
-          Ou leve os dois por <span className="text-brand-purple">R$ 37</span> e economize R$ 17
+          Ou leve os dois por <span className="text-brand-purple">{comboEbooks.preco}</span> e
+          economize {comboEbooks.economia}
         </a>
       </div>
     </Secao>

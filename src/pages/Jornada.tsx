@@ -138,7 +138,8 @@ export default function Jornada() {
         rota={routes.jornada}
         titulo="Jornada do Herói — pacotes de formação | Instituto Bruno Sena"
         descricao="Os quatro caminhos de formação do Instituto Bruno Sena, do Practitioner à Trilogia completa. Compare preço, carga horária e certificados."
-        imagemAlt="Os caminhos de formação do Instituto Bruno Sena"
+        imagem="/og-jornada.jpg"
+        imagemAlt="Arte da Jornada do Herói, a trilogia de formações do Instituto Bruno Sena"
         dados={[
           cursoComoSchema(courses.trilogia),
           trilhaDeNavegacao([
@@ -158,14 +159,26 @@ export default function Jornada() {
             style={{ '--brilho': 'rgb(229 195 101 / 24%)' } as React.CSSProperties}
           />
           <div className="relative z-10 mx-auto max-w-7xl px-6">
-            <p className="sobretitulo mb-6 text-brand-accent">Escada de valor IBSDH</p>
-            <h1 className="titulo-hero max-w-3xl">
-              Escolha o seu <span className="texto-gradiente">nível de domínio.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed md:text-lg">
-              Da base à maestria. Cada degrau constrói o próximo, e o SENA está em todos.
-              Certificação por competência e acesso vitalício em qualquer caminho.
-            </p>
+            <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+              <div>
+                <p className="sobretitulo mb-6 text-brand-accent">Escada de valor IBSDH</p>
+                <h1 className="titulo-hero max-w-3xl">
+                  Escolha o seu <span className="texto-gradiente">nível de domínio.</span>
+                </h1>
+                <p className="mt-6 max-w-2xl text-[17px] leading-relaxed md:text-lg">
+                  Da base à maestria. Cada degrau constrói o próximo, e o SENA está em todos.
+                  Certificação por competência e acesso vitalício em qualquer caminho.
+                </p>
+              </div>
+              <img
+                src={courses.trilogia.capa}
+                alt="Arte da Jornada do Herói, a trilogia de formações do Instituto Bruno Sena"
+                width={760}
+                height={1013}
+                fetchPriority="high"
+                className="mx-auto w-56 rounded-[18px] border border-white/10 shadow-2xl lg:w-full"
+              />
+            </div>
           </div>
         </section>
 
