@@ -950,7 +950,7 @@ function Ebooks() {
           rel="noopener noreferrer"
           className="inline-block rounded-full border border-brand-purple/30 bg-brand-purple/10 px-8 py-4 font-bold text-brand-cream transition-colors hover:bg-brand-purple/20"
         >
-          Ou leve os dois por <span className="text-brand-purple">R$ 47</span> e economize R$ 10
+          Ou leve os dois por <span className="text-brand-purple">R$ 37</span> e economize R$ 17
         </a>
       </div>
     </Secao>
