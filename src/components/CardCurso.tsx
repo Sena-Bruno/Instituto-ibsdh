@@ -34,7 +34,7 @@ import CourseImage from './CourseImage';
  * │  faz, e é o que separa um card de curso de uma linha de tabela de     │
  * │  preços: a pessoa reconhece o produto antes de ler o nome dele.       │
  * │                                                                       │
- * │  Quem não tem arte ainda (a Hipnoterapia) cai na reserva do           │
+ * │  Quem não tem arte ainda cai na reserva do                            │
  * │  `CourseImage`, que ocupa exatamente a mesma altura — a grade não     │
  * │  desalinha, e fica evidente que falta um arquivo.                     │
  * │                                                                       │
