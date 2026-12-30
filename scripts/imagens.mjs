@@ -51,6 +51,7 @@ const cartoes = [
   { de: 'capa-master-pnl.webp', para: 'og-master-pnl.jpg', ancora: 0.32 },
   { de: 'capa-hipnoterapia.webp', para: 'og-hipnoterapia.jpg', ancora: 0.74 },
   { de: 'capa-coaching.webp', para: 'og-coaching.jpg', ancora: 0.66 },
+  { de: 'capa-jornada.webp', para: 'og-jornada.jpg', ancora: 0.34 },
   /*
     A foto do Bruno não sai por recorte, e não é questão de achar a
     âncora certa: a cabeça ocupa 45% da altura do retrato, e a faixa de
