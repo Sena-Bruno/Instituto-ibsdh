@@ -1,5 +1,6 @@
 import type { Artigo } from '../config/artigos';
 import type { Course } from '../config/courses';
+import type { Ebook } from '../config/ebooks';
 import { routes, site } from '../config/site';
 
 /**
@@ -262,6 +263,31 @@ export function cursoComoSchema(curso: Course) {
           },
         }
       : {}),
+  };
+}
+
+/** Um ebook, como produto, com a oferta que a página mostra. */
+export function ebookComoSchema(ebook: Ebook) {
+  const rota = `${routes.ebooks}/${ebook.slug}`;
+  return {
+    '@type': 'Book',
+    '@id': `${site.url}${rota}#ebook`,
+    name: ebook.titulo,
+    description: ebook.chamada,
+    url: `${site.url}${rota}`,
+    image: `${site.url}${ebook.img}`,
+    inLanguage: 'pt-BR',
+    bookFormat: 'https://schema.org/EBook',
+    numberOfPages: 52,
+    author: { '@id': ids.fundador },
+    publisher: { '@id': ids.organizacao },
+    offers: {
+      '@type': 'Offer',
+      price: precoEmNumero(ebook.preco),
+      priceCurrency: 'BRL',
+      availability: 'https://schema.org/InStock',
+      url: ebook.checkout,
+    },
   };
 }
 
