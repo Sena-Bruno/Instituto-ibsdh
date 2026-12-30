@@ -180,6 +180,8 @@ export const routes = {
   hipnoterapia: '/hipnoterapia',
   jornada: '/jornada',
   masterCoach: '/master-coach',
+  /** Cada ebook mora em `/ebooks/<slug>`. Não existe índice em `/ebooks`. */
+  ebooks: '/ebooks',
   sobre: '/sobre',
   contato: '/contato',
   privacidade: '/privacidade',

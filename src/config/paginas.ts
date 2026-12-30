@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { artigos, artigosPublicados } from './artigos';
+import { ebooks } from './ebooks';
 import { materiais } from './materiais';
 import { routes } from './site';
 
@@ -158,7 +159,7 @@ export const paginas: Pagina[] = [
     publica: true,
     frequencia: 'monthly',
     prioridade: 0.9,
-    imagem: '/og-image.png',
+    imagem: '/capa-jornada.webp',
   },
   {
     rota: routes.masterCoach,
@@ -168,6 +169,20 @@ export const paginas: Pagina[] = [
     frequencia: 'monthly',
     prioridade: 0.7,
     imagem: '/capa-coaching.webp',
+  },
+  /*
+    Os ebooks. Cada um é uma expansão de `/ebooks/:slug`, a partir de
+    `config/ebooks.ts`. Não existe índice em `/ebooks`: a vitrine é a
+    seção de ebooks da Home.
+  */
+  {
+    rota: `${routes.ebooks}/:slug`,
+    carregar: () => import('../pages/Ebook'),
+    fonte: 'src/config/ebooks.ts',
+    publica: true,
+    frequencia: 'monthly',
+    prioridade: 0.8,
+    expandir: () => ebooks.map((ebook) => `${routes.ebooks}/${ebook.slug}`),
   },
   /*
     Os artigos. A listagem é uma rota fixa; cada artigo é uma expansão de

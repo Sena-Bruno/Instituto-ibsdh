@@ -203,6 +203,8 @@ export const courses = {
     aulas: '3 formações',
     certificado: '3 certificados',
     situacao: 'aberto',
+    capa: '/capa-jornada.webp',
+    capaFaixa: '/capa-jornada-faixa.webp',
     selo: 'Pacote completo',
     resumo:
       'Practitioner, Hipnoterapia e Master PNL juntos, por menos do que a soma das três matrículas.',
