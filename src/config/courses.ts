@@ -78,13 +78,14 @@ export interface Course {
    * │  `capa` é o pôster inteiro, em pé, e vai na página do curso, onde    │
    * │  há altura para ele e onde o nome escrito na arte é bem-vindo.      │
    * │                                                                     │
-   * │  `capaFaixa` é um recorte deitado da mesma arte, mostrando só o     │
-   * │  grafismo. Vai no card, por dois motivos: um pôster em pé deixaria  │
-   * │  a grade de cursos altíssima, e o nome da formação impresso na arte │
-   * │  apareceria logo acima do nome que o card já escreve — a mesma      │
-   * │  palavra duas vezes, com dois desenhos diferentes.                  │
+   * │  `capaFaixa` é a versão deitada para o card, com o pôster inteiro   │
+   * │  centralizado e as laterais preenchidas por uma versão desfocada    │
+   * │  e escurecida da própria arte. Um pôster em pé ocupando a largura   │
+   * │  toda deixaria a grade de cursos altíssima, e um recorte deitado    │
+   * │  cortava a capa. Assim a arte aparece completa sem mudar a altura   │
+   * │  do card.                                                           │
    * │                                                                     │
-   * │  Os recortes são gerados a partir do pôster original; o processo    │
+   * │  As faixas são geradas a partir do pôster original; o processo      │
    * │  está descrito no README, em "As artes das formações".              │
    * │                                                                     │
    * │  Curso sem capa não quebra nada: o card mostra a reserva do         │
