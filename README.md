@@ -121,23 +121,23 @@ Cada formação tem **dois** arquivos em `public/`, apontados por `capa` e
 | Arquivo | Onde aparece | Formato |
 |---|---|---|
 | `capa-<curso>.webp` | Página do curso, ao lado do título | Pôster inteiro, em pé, 760px de largura |
-| `capa-<curso>-faixa.webp` | Card na home e no catálogo | Recorte deitado, 860×573 |
+| `capa-<curso>-faixa.webp` | Card na home e no catálogo | Pôster inteiro centralizado, 860×573 |
 
 São dois porque servem a coisas diferentes. O pôster em pé cabe na página do
-curso, onde há altura para ele e onde o nome impresso na arte é bem-vindo. No
-card ele não serve: deixaria a grade altíssima, e o nome impresso apareceria
-logo acima do nome que o card já escreve — a mesma palavra duas vezes, com
-dois desenhos diferentes. Por isso a faixa mostra só o grafismo.
+curso, onde há altura para ele. No card, a área da imagem é deitada: um
+pôster ocupando a largura toda deixaria a grade altíssima, e um recorte
+deitado cortava a capa. Por isso a faixa mostra o pôster inteiro
+centralizado, com as laterais preenchidas por uma versão desfocada e
+escurecida da própria arte.
 
 **Para acrescentar a arte de uma formação nova:**
 
 1. Ponha o pôster original em `public/` como `capa-<curso>.webp`, com 760px
    de largura. Os originais chegam com 1728px e mais de 1,5 MB cada.
-2. Gere a faixa: recorte 3:2, com 6% de margem lateral, centrado onde está o
-   grafismo — entre o nome do instituto, em cima, e o nome da formação,
-   embaixo. A fração exata da altura varia por pôster, então confira o
-   resultado antes de publicar: sobra de texto no topo ou no rodapé do
-   recorte é o erro comum.
+2. Gere a faixa em 860×573: fundo com a própria arte cobrindo o quadro,
+   desfocada e escurecida, e o pôster inteiro centralizado por cima, com
+   545px de altura e um pequeno respiro nas bordas. O respiro evita que o
+   efeito de passar o mouse por cima do card corte a arte.
 3. Preencha `capa` e `capaFaixa` na entrada do curso em `courses.ts`.
 
 **Sobre marca-d'água.** As artes vêm de gerador de imagem, e algumas chegam
