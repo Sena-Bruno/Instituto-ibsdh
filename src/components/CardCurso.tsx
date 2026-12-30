@@ -71,9 +71,9 @@ export default function CardCurso({
           com 28% de opacidade sobre fundo escuro ela não era vista. */}
       <div className={cn('h-1', p.fundo)} />
 
-      {/* A arte da formação. `capaFaixa` é o recorte deitado do pôster, sem o
-          nome do curso impresso — o card escreve esse nome logo abaixo, e as
-          duas coisas juntas ficariam repetidas.
+      {/* A arte da formação. `capaFaixa` traz o pôster inteiro centralizado
+          na faixa deitada do card, com as laterais preenchidas pela própria
+          arte desfocada, para a capa não ficar cortada.
 
           A proporção fica NESTE invólucro, e não no CourseImage: por dentro
           ele usa `h-full`, e como o card é um item de grade com altura
