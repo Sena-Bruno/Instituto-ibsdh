@@ -42,12 +42,15 @@ import { execFileSync } from 'node:child_process';
  * da formação.
  */
 const cartoes = [
-  /* 0,74 é a faixa do nome da formação nos quatro pôsteres. O corte
-     automático das plataformas usaria 0,5 e mostraria só a ilustração. */
+  /* A âncora acompanha onde está o nome em cada pôster. Practitioner e
+     Hipnoterapia trazem o nome na parte de baixo, em 0,74. Na capa nova
+     do Master PNL o nome fica no topo, então a âncora sobe para 0,32.
+     Na capa nova do Master Coach o nome volta para baixo, e 0,66 mostra
+     o emblema junto com o título da formação. */
   { de: 'capa-practitioner.webp', para: 'og-practitioner.jpg', ancora: 0.74 },
-  { de: 'capa-master-pnl.webp', para: 'og-master-pnl.jpg', ancora: 0.74 },
+  { de: 'capa-master-pnl.webp', para: 'og-master-pnl.jpg', ancora: 0.32 },
   { de: 'capa-hipnoterapia.webp', para: 'og-hipnoterapia.jpg', ancora: 0.74 },
-  { de: 'capa-coaching.webp', para: 'og-coaching.jpg', ancora: 0.74 },
+  { de: 'capa-coaching.webp', para: 'og-coaching.jpg', ancora: 0.66 },
   /*
     A foto do Bruno não sai por recorte, e não é questão de achar a
     âncora certa: a cabeça ocupa 45% da altura do retrato, e a faixa de
