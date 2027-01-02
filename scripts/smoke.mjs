@@ -42,6 +42,11 @@ const routes = [
      o site acabou de prometer — e é justamente o tipo de quebra que só
      aparece em produção. */
   '/materiais/sete-perguntas',
+  /* A página de links é o endereço que a bio do Instagram promete.
+     Mesmo raciocínio do material: sem arquivo próprio, quem toca no
+     link da bio recebe 404, e é a primeira impressão de quem acabou
+     de conhecer o instituto. */
+  '/links',
 ];
 
 /*
@@ -53,7 +58,7 @@ const routes = [
   que o formulário do artigo entrega no mesmo clique: se ela deixar de ser
   gerada, o site promete um endereço que responde 404.
 */
-const SEM_INDICE = new Set(['/materiais/sete-perguntas']);
+const SEM_INDICE = new Set(['/materiais/sete-perguntas', '/links']);
 
 // O ambiente traz um Chromium pré-instalado que pode não bater com a build
 // esperada pela versão do Playwright; apontar direto evita baixar outro.
@@ -310,9 +315,15 @@ const environmental =
       problemas.push('sem JSON-LD');
     }
     if (dados.h1 !== 1) problemas.push(`${dados.h1} <h1> (esperado 1)`);
-    // Abaixo disto, o que veio foi casca: título e menu, sem conteúdo.
-    if (dados.texto < 1500) problemas.push(`só ${dados.texto} caracteres de texto`);
-    if (dados.links < 5) problemas.push(`só ${dados.links} links internos`);
+    /* A página de links é curta de propósito: cinco botões, sem cabeçalho
+       e sem rodapé. Cobrar dela o texto e os links internos de uma página
+       comum seria reprovar o desenho que ela tem por escolha. Título,
+       canônico, h1 e texto visível continuam cobrados acima e abaixo. */
+    if (route !== '/links') {
+      // Abaixo disto, o que veio foi casca: título e menu, sem conteúdo.
+      if (dados.texto < 1500) problemas.push(`só ${dados.texto} caracteres de texto`);
+      if (dados.links < 5) problemas.push(`só ${dados.links} links internos`);
+    }
     // Sem JavaScript, nada deveria estar escondido por animação nenhuma.
     const pctLegivel = dados.texto ? (dados.legivel / dados.texto) * 100 : 0;
     if (pctLegivel < 95) {
