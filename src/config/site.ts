@@ -159,6 +159,8 @@ export const whatsappMessages = {
    * que um botão que não faz nada.
    */
   ebooks: 'Olá! Gostaria de comprar os ebooks do Instituto Bruno Sena.',
+  /** Quem chega pela página de links da bio do Instagram. */
+  instagram: 'Olá! Vim pelo Instagram e gostaria de saber mais sobre o Instituto Bruno Sena.',
 } as const;
 
 /** Rotas internas, para evitar strings soltas nos links de navegação. */
@@ -184,6 +186,12 @@ export const routes = {
   ebooks: '/ebooks',
   sobre: '/sobre',
   contato: '/contato',
+  /**
+   * A página de links da bio do Instagram. Existe para quem chega pelo
+   * perfil escolher um caminho só, sem cair na Home inteira. É `noindex`
+   * e fica fora do sitemap: o destino dela é a bio, não a busca.
+   */
+  links: '/links',
   privacidade: '/privacidade',
   termos: '/termos',
   admin: '/admin',

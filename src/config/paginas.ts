@@ -287,6 +287,20 @@ export const paginas: Pagina[] = [
     prioridade: 0.3,
   },
   /*
+    A página de links da bio do Instagram. Precisa de arquivo próprio,
+    como os materiais: é o endereço que a bio promete, e sem arquivo o
+    servidor devolveria 404 para quem acabou de tocar no link. E fica
+    fora do sitemap pelo mesmo motivo que a página sai com `noindex`:
+    ela serve a quem já chegou pelo perfil, não a quem busca no Google.
+  */
+  {
+    rota: routes.links,
+    carregar: () => import('../pages/Links'),
+    fonte: 'src/pages/Links.tsx',
+    publica: true,
+    expandirSitemap: () => [],
+  },
+  /*
     O painel da lista de espera mostra dados pessoais de quem se cadastrou.
     Fora do índice, fora do sitemap e fora da pré-renderização — o Admin
     importa o SDK do Firebase, que não sobrevive a um render em Node.
