@@ -1,6 +1,7 @@
 import * as m from 'motion/react-m';
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { routes } from '../config/site';
 import { pageTransition } from '../lib/motion';
 import AvisoDeCookies from './AvisoDeCookies';
 import BarraAviso from './BarraAviso';
@@ -16,6 +17,20 @@ import SiteHeader from './SiteHeader';
  */
 export default function Layout() {
   const { pathname } = useLocation();
+
+  /*
+    A página de links da bio do Instagram é uma tela de escolha, não uma
+    página do site: quem chega por ela está no celular, com o polegar
+    pronto para tocar num botão. Cabeçalho, barra de aviso, rodapé e
+    WhatsApp flutuante só empurrariam os botões para baixo da dobra.
+    Medição e aviso de cookies ficam, porque a visita continua sendo
+    uma visita ao site.
+  */
+  /* A barra final entra na conta: o servidor pode entregar a página como
+     `/links/`, e a pré-renderização a gerou como `/links`. Sem normalizar,
+     o cliente desenharia a moldura que o HTML não tem e a hidratação
+     descartaria o documento inteiro. */
+  const semMoldura = pathname.replace(/\/$/, '') === routes.links;
 
   /*
     A transição de página é um efeito de TROCA de rota, e só faz sentido a
@@ -45,8 +60,12 @@ export default function Layout() {
       >
         Pular para o conteúdo
       </a>
-      <BarraAviso />
-      <SiteHeader />
+      {semMoldura ? null : (
+        <>
+          <BarraAviso />
+          <SiteHeader />
+        </>
+      )}
       {/*
         A `key` no pathname refaz o bloco a cada rota, então a página nova
         entra com uma subida curta em vez de trocar num corte seco.
@@ -69,8 +88,12 @@ export default function Layout() {
       >
         <Outlet />
       </m.div>
-      <SiteFooter />
-      <FixedWhatsApp />
+      {semMoldura ? null : (
+        <>
+          <SiteFooter />
+          <FixedWhatsApp />
+        </>
+      )}
       {/* O aviso de cookies mora no fim, e é o que decide se a medição
           existe nesta visita. Não desenha nada no HTML pré-renderizado. */}
       <AvisoDeCookies />
